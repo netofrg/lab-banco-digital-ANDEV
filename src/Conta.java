@@ -1,4 +1,3 @@
-
 public abstract class Conta implements IConta {
 	
 	private static final int AGENCIA_PADRAO = 1;
@@ -16,9 +15,14 @@ public abstract class Conta implements IConta {
 	}
 
 	@Override
-	public void sacar(double valor) {
-		saldo -= valor;
-	}
+public void sacar(double valor) {
+    if (valor <= this.saldo) {
+        this.saldo -= valor;
+        System.out.println("Saque realizado com sucesso!");
+    } else {
+        System.out.println("Saldo insuficiente para o saque.");
+    }
+}
 
 	@Override
 	public void depositar(double valor) {
